@@ -282,7 +282,27 @@ docker run -d -p 3002:3002 \
 
 #### Docker compose
 
-待做...
+```
+services:
+  chatgpt-web-sea:
+    image: jarvis0426/chatgpt-web-sea:latest
+    container_name: chatgpt-web-sea
+    ports:
+      - "3002:3002"
+    environment:
+      - DEBUG=${DEBUG:-prod}
+      - Qiniuyun_ACCESS_KEY=${QINIUYUN_ACCESS_KEY}
+      - Qiniuyun_SECRET_KEY=${QINIUYUN_SECRET_KEY}
+      - Qiniuyun_BUCKET_NAME=${QINIUYUN_BUCKET_NAME}
+    restart: unless-stopped
+    networks:
+      - chatgpt-network
+
+networks:
+  chatgpt-network:
+    driver: bridge
+```
+> 七牛云的配置信息请你使用你自己的。
 
 #### 防止爬虫抓取
 
